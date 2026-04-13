@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreshCart | Organic & Fresh Groceries</title>
+    <meta name="description" content="Shop the freshest organic groceries delivered to your doorstep. No images, just pure freshness.">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header>
+        <a href="#" class="logo">
+            <span>🌿</span> FreshCart
+        </a>
+        <div class="search-bar">
+            <span>🔍</span>
+            <input type="text" id="searchInput" placeholder="Search for fresh fruits, veggies, dairy...">
+        </div>
+        <div class="nav-icons">
+            <button class="cart-btn" id="openCart">
+                <span>🛒</span>
+                <span id="cartCount">0</span> Items
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="delivery-badge">
+                <span>⚡</span> Express 30-min Delivery in your area
+            </div>
+            <h1>Freshness Delivered <br>To <span class="highlight">Your Table</span></h1>
+            <p>Experience the best organic produce without the clutter. Pure quality, sourced directly from local farms with lightning speed delivery.</p>
+            
+            <div class="truck-anim">🚚</div>
+        </section>
+
+        <nav class="categories" id="categoryTabs">
+            <div class="category-pill active" data-category="all">All Items</div>
+            <div class="category-pill" data-category="Fruits">🍎 Fruits</div>
+            <div class="category-pill" data-category="Vegetables">🥦 Veggies</div>
+            <div class="category-pill" data-category="Dairy">🥛 Dairy</div>
+            <div class="category-pill" data-category="Bakery">🥐 Bakery</div>
+            <div class="category-pill" data-category="Snacks">🍿 Snacks</div>
+        </nav>
+
+        <div class="product-grid" id="productGrid">
+            <!-- Products will be injected by script.js -->
+        </div>
+    </main>
+
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-header">
+            <h2>Your Cart</h2>
+            <span class="close-cart" id="closeCart">✕</span>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <!-- Cart items will be injected -->
+            <p style="color: #7f8c8d; text-align: center; margin-top: 2rem;">Your cart is empty</p>
+        </div>
+        <div class="cart-total">
+            <div style="display: flex; justify-content: space-between; font-weight: 700; font-size: 1.2rem;">
+                <span>Total</span>
+                <span id="totalPrice">₹0</span>
+            </div>
+            <button class="checkout-btn">Checkout Now</button>
+        </div>
+    </div>
+
+    <div class="notification" id="notification">
+        Added to cart! 🛒
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

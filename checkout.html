@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | FreshCart</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .checkout-container {
+            max-width: 1000px;
+            margin: 4rem auto;
+            padding: 0 5%;
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: 40px;
+        }
+        .checkout-form {
+            background: white;
+            padding: 2.5rem;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-soft);
+        }
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        .form-group label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border-radius: var(--radius-md);
+            border: 1.5px solid #e2e8f0;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        .form-group input:focus {
+            border-color: var(--primary);
+        }
+        .order-summary {
+            background: white;
+            padding: 2.5rem;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-soft);
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+        .summary-total {
+            border-top: 1.5px solid #f1f5f9;
+            padding-top: 1rem;
+            margin-top: 1rem;
+            display: flex;
+            justify-content: space-between;
+            font-weight: 800;
+            font-size: 1.25rem;
+        }
+        .success-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: white; display: none; flex-direction: column;
+            align-items: center; justify-content: center; z-index: 9999;
+            text-align: center;
+        }
+        .success-anim {
+            font-size: 8rem;
+            margin-bottom: 2rem;
+            animation: bounceIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        @keyframes bounceIn {
+            0% { transform: scale(0.3); opacity: 0; }
+            50% { transform: scale(1.05); }
+            70% { transform: scale(0.9); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        @media (max-width: 900px) {
+            .checkout-container { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo">
+            <span>🌿</span> FreshCart
+        </a>
+        <div style="font-weight: 700; color: var(--text-muted);">Secure Checkout</div>
+    </header>
+
+    <div class="checkout-container">
+        <div class="checkout-form">
+            <h2 style="margin-bottom: 2rem;">Shipping Details</h2>
+            <form id="orderForm">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div class="form-group">
+                        <label>First Name</label>
+                        <input type="text" required placeholder="John">
+                    </div>
+                    <div class="form-group">
+                        <label>Last Name</label>
+                        <input type="text" required placeholder="Doe">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" required placeholder="john@example.com">
+                </div>
+                <div class="form-group">
+                    <label>Address</label>
+                    <input type="text" required placeholder="House No, Street, Locality">
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div class="form-group">
+                        <label>City</label>
+                        <input type="text" required placeholder="Mumbai">
+                    </div>
+                    <div class="form-group">
+                        <label>Pincode</label>
+                        <input type="text" required placeholder="400001">
+                    </div>
+                </div>
+
+                <h2 style="margin: 2.5rem 0 1.5rem;">Payment Method</h2>
+                <div style="padding: 1.5rem; border: 1.5px solid var(--primary); border-radius: var(--radius-md); background: var(--primary-light); display: flex; align-items: center; gap: 12px;">
+                    <span style="font-size: 1.5rem;">💵</span>
+                    <div>
+                        <div style="font-weight: 800; color: var(--primary-dark);">Cash on Delivery</div>
+                        <div style="font-size: 0.85rem; opacity: 0.8;">Pay when you receive your fresh items</div>
+                    </div>
+                </div>
+
+                <button type="submit" class="cart-btn" style="width: 100%; margin-top: 2rem; padding: 1.2rem; font-size: 1.1rem; justify-content: center;">
+                    Confirm Order
+                </button>
+            </form>
+        </div>
+
+        <div class="order-summary">
+            <h3 style="margin-bottom: 1.5rem;">Order Summary</h3>
+            <div id="summaryItems">
+                <!-- Injected via JS -->
+            </div>
+            <div class="summary-total">
+                <span>Total Amount</span>
+                <span id="summaryTotal">₹0</span>
+            </div>
+            <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 1rem; text-align: center;">
+                Shipping & Taxes included
+            </p>
+        </div>
+    </div>
+
+    <div class="success-overlay" id="successOverlay">
+        <div class="success-anim">🚚</div>
+        <h1 style="font-size: 2.5rem; margin-bottom: 1rem;">Order Placed!</h1>
+        <p style="color: var(--text-muted); font-size: 1.2rem; max-width: 400px; margin-bottom: 2.5rem;">
+            Your fresh groceries are being packed and our delivery partner is on the way!
+        </p>
+        <a href="index.html" class="cart-btn" style="text-decoration: none;">Back to Shopping</a>
+    </div>
+
+    <script>
+        // Load cart data from localStorage
+        const cartItems = JSON.parse(localStorage.getItem('cartItems')) || [];
+        const cartTotal = localStorage.getItem('cartTotal') || 0;
+
+        const summaryContainer = document.getElementById('summaryItems');
+        const summaryTotalEl = document.getElementById('summaryTotal');
+
+        if (cartItems.length === 0) {
+            window.location.href = 'index.html';
+        }
+
+        cartItems.forEach(item => {
+            const div = document.createElement('div');
+            div.className = 'summary-item';
+            div.innerHTML = `
+                <span>${item.name} (x${item.quantity})</span>
+                <span style="font-weight: 600;">₹${item.price * item.quantity}</span>
+            `;
+            summaryContainer.appendChild(div);
+        });
+
+        summaryTotalEl.innerText = `₹${cartTotal}`;
+
+        document.getElementById('orderForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Gather customer data
+            const firstName = e.target.elements[0].value;
+            const lastName = e.target.elements[1].value;
+            const address = e.target.elements[3].value;
+            const city = e.target.elements[4].value;
+            const pin = e.target.elements[5].value;
+
+            const newOrder = {
+                id: Date.now(),
+                timestamp: new Date().toLocaleTimeString(),
+                customer: `${firstName} ${lastName}`,
+                address: `${address}, ${city} - ${pin}`,
+                items: cartItems,
+                total: cartTotal,
+                status: 'Pending'
+            };
+
+            // Save to global orders list for Delivery Partner
+            const existingOrders = JSON.parse(localStorage.getItem('allOrders')) || [];
+            existingOrders.push(newOrder);
+            localStorage.setItem('allOrders', JSON.stringify(existingOrders));
+
+            // Clear active cart
+            localStorage.removeItem('cartItems');
+            localStorage.removeItem('cartTotal');
+            
+            // Show success animation
+            document.getElementById('successOverlay').style.display = 'flex';
+        });
+    </script>
+</body>
+</html>
